@@ -38,6 +38,10 @@ export default function Home() {
     if (paidBy === id) setPaidBy("");
   }
 
+  function removeItem(id: string) {
+    setItems(items.filter((item) => item.id !== id));
+  }
+
   function addItem() {
     const cents = toCents(itemPrice);
     if (itemName.trim() === "" || cents === null) return;
@@ -178,6 +182,13 @@ export default function Home() {
                 <div className="flex justify-between">
                   <span className="font-medium">{item.name}</span>
                   <span className="tabular-nums">{formatCents(item.priceCents)}</span>
+                  <button
+                    className="rounded-full p-2 text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-700"
+                    onClick={() => removeItem(item.id)}
+                    aria-label={`Remove ${item.name}`}
+                  >
+                    ✕
+                  </button>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {people.map((person) => {
