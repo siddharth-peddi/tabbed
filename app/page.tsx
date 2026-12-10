@@ -109,6 +109,7 @@ export default function Home() {
             placeholder="Friend's name"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && addPerson()} 
           />
           <button className={buttonClass} onClick={addPerson}>
             Add
