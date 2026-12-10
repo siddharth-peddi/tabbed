@@ -96,7 +96,7 @@ export default function Home() {
 <header className="mb-6">
   <h1
     className="bg-clip-text text-4xl font-semibold tracking-tight text-transparent"
-    style={{ backgroundImage: "linear-gradient(90deg, #059669, #0284c7)" }}
+    style={{ backgroundImage: "linear-gradient(90deg, #0284c7, #0284c7)" }}
   >
     Tabbed
   </h1>
@@ -149,7 +149,7 @@ export default function Home() {
         </select>
       </Card>
 
-      <Card title="What did you order?">
+      <Card title={`What did you order? (${ items.length })`}>
         <div className="flex gap-2">
           <input
             className={`${inputClass} min-w-0 flex-1`}
