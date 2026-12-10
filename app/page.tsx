@@ -188,7 +188,7 @@ export default function Home() {
                         onClick={() => toggleShare(item.id, person.id)}
                         className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                           selected
-                            ? "bg-emerald-600 text-white"
+                            ? "bg-sky-600 text-white"
                             : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
                         }`}
                       >
@@ -229,7 +229,7 @@ export default function Home() {
         <label className="flex items-center gap-3 text-sm">
           <input
             type="checkbox"
-            className="h-4 w-4 accent-emerald-600"
+            className="h-4 w-4 accent-sky-600"
             checked={splitTip}
             onChange={(e) => setSplitTip(e.target.checked)}
           />
@@ -264,7 +264,7 @@ export default function Home() {
           ))}
         </ul>
         {payer && (
-          <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+          <p className="rounded-xl bg-sky-50 px-4 py-3 text-sm text-sky-900">
             {payer.name} paid the bill and gets back{" "}
             <strong>{formatCents(getsBack)}</strong>.
           </p>
