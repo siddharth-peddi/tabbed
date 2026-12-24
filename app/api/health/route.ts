@@ -1,7 +1,9 @@
-import { neon } from "@neondatabase/serverless"
+import { neon } from "@neondatabase/serverless";
+import { connection } from "next/server";
 
 export async function GET() {
-    const sql = neon(process.env.DATABASE_URL!);
-    const rows = await sql`SELECT now() AS time`;
-    return Response.json({ ok: true, databaseTime: rows[0].time });
+  await connection();
+  const sql = neon(process.env.DATABASE_URL!);
+  const rows = await sql`SELECT now() AS time`;
+  return Response.json({ ok: true, databaseTime: rows[0].time });
 }
