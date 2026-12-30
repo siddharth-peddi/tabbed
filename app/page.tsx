@@ -19,6 +19,8 @@ export default function Home() {
   const [tax, setTax] = useState("");
   const [tip, setTip] = useState("");
   const [splitTip, setSplitTip] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [savedId, setSavedId] = useState("");
 
   function addPerson() {
     if (name.trim() === "") return;
@@ -93,6 +95,17 @@ export default function Home() {
   const getsBack = people
     .filter((person) => person.id !== paidBy)
     .reduce((sum, person) => sum + totalFor(person.id), 0);
+    async function saveTab() {
+      setSaving(true);
+      const response = await fetch("/api/tabs", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ paidBy, taxCents, tipCents, splitTip, people, items }),
+      });
+      const data = await response.json();
+      setSavedId(data.id);
+      setSaving(false);
+    }
 
   return (
     <main className="mx-auto max-w-md space-y-4 px-4 py-10">
@@ -285,6 +298,16 @@ export default function Home() {
           <span>Bill total</span>
           <span className="tabular-nums">{formatCents(billTotal)}</span>
         </p>
+        <button
+          className={`${buttonClass} w-full`}
+          onClick={saveTab}
+          disabled={saving || people.length === 0}
+        >
+          {saving ? "Saving…" : "Save tab"}
+        </button>
+        {savedId && (
+          <p className="text-sm text-neutral-500">Saved! Tab id: {savedId}</p>
+        )}
       </Card>
     </main>
   );
