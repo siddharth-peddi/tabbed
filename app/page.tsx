@@ -7,6 +7,7 @@ import { subtotalsByPerson, splitProportionally } from "./split";
 import { Card } from "./components/Card";
 import { inputClass, buttonClass } from "./styles";
 import { Background } from "./components/Backgrounds";
+import Link from "next/link";
 
 export default function Home() {
   // What the user enters (stored)
@@ -306,7 +307,12 @@ export default function Home() {
           {saving ? "Saving…" : "Save tab"}
         </button>
         {savedId && (
-          <p className="text-sm text-neutral-500">Saved! Tab id: {savedId}</p>
+          <Link
+            href={`/tab/${savedId}`}
+            className="block rounded-xl bg-sky-50 px-4 py-3 text-center text-sm font-medium text-sky-900 underline"
+          >
+            Saved! Open this tab&apos;s page →
+          </Link>
         )}
       </Card>
     </main>
